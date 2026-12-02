@@ -20,6 +20,10 @@ def main():
     # future edit drops that anchor, the entry is off-brief - refuse.
     if "1 KG HIGH-PROTEIN PIZZA" not in ENTRY:
         raise SystemExit("entry lost its 1 kg high-protein pizza anchor")
+    # The pitch must keep its concrete protein carriers; if a future
+    # edit drops one, the entry drifts off-brief - refuse.
+    if "250 g Greek yogurt" not in ENTRY or "150 g shredded chicken" not in ENTRY:
+        raise SystemExit("entry lost a named protein carrier")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
